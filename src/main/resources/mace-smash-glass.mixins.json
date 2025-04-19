@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "harou.mace_smash_glass.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"PlayerEntityMixin",
+		"MaceItemMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
