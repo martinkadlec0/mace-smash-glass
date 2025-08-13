@@ -1,0 +1,54 @@
+# Cursor Rules for Mace Smash Glass Minecraft Mod
+
+## Project Overview
+This is a Minecraft Fabric mod that modifies the Mace weapon, by making it the right tool for breaking glass.
+
+## Versions
+- Use Java/Minecraft/Fabric/Fabric API version based on `gradle.properties` file
+
+## Mod behaviour
+- Mace is now considered not just a weapon but a Tool as well (same as Axe)
+- Mace can instant-break glass (both blocks & panes)
+- Mace can now have the Silk Touch enchantment which will make glass drop when broken
+    - Silk touch can be applied both using book & through the enchantment station
+- Mace mining damage is reducer from 2 to 1
+
+## Changing code
+- Prefer using editor filesystem instead of command line commands
+- When making changes to code makes sure to delete imports that are no longer used
+- When deleting files always ask for confirmation first
+- Avoid changes to depedency versions defined in `gradle.properties` file
+- When you need to run more complex scripts and powershell is not enough, prefer using Node.js over Python
+
+## Fabric documentation
+- Items: https://docs.fabricmc.net/develop/items/first-item
+- Blocks: https://docs.fabricmc.net/develop/blocks/first-block
+- Block entities: https://docs.fabricmc.net/develop/blocks/block-entities
+- States: https://docs.fabricmc.net/develop/blocks/blockstates
+- Entities: https://docs.fabricmc.net/develop/blocks/block-entities
+- Data generation: https://docs.fabricmc.net/develop/data-generation/setup
+- Codecs: https://docs.fabricmc.net/develop/codecs
+- Events: https://docs.fabricmc.net/develop/events
+
+## Recent Fabric-Api Changelog
+- Fabric 1.21.6-1.21.8: https://fabricmc.net/2025/06/15/1216.html
+- Fabric 1.21.5: https://fabricmc.net/2025/03/24/1215.html
+- Fabric 1.21.4: https://fabricmc.net/2024/12/02/1214.html
+- Fabric 1.21.2: https://fabricmc.net/2024/10/14/1212.html
+- Fabric 1.21.0: https://fabricmc.net/2024/05/31/121.html
+
+## Third-party code
+- Minecraft 1.21.8 source code is located in third-party/minecraft-1.21.8
+- These files are of particular note for this mod:
+    - third-party\minecraft-1.21.8\net\minecraft\data\tag\vanilla\VanillaBlockTagProvider.java
+    - third-party\minecraft-1.21.8\net\minecraft\data\tag\vanilla\VanillaItemTagProvider.java
+    - third-party\minecraft-1.21.8\net\minecraft\item\AxeItem.java
+    - third-party\minecraft-1.21.8\net\minecraft\item\ShearsItem.java
+    - third-party\minecraft-1.21.8\net\minecraft\item\MaceItem.java
+    - third-party\minecraft-1.21.8\net\minecraft\item\Item.java
+    - third-party\minecraft-1.21.8\net\minecraft\item\Items.java
+    - third-party\minecraft-1.21.8\net\minecraft\item\ItemGroups.java
+    - third-party\minecraft-1.21.8\net\minecraft\registry\tag\BlockTags.java
+    - third-party\minecraft-1.21.8\net\minecraft\registry\tag\ItemTags.java
+    - third-party\minecraft-1.21.8\net\minecraft\enchantment\Enchantments.java
+- In third-party/fabric-1.21.8 is current version of fabric api implementation

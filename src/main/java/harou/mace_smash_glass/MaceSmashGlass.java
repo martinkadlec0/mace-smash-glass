@@ -1,13 +1,12 @@
 package harou.mace_smash_glass;
 
 import net.fabricmc.api.ModInitializer;
-import net.minecraft.block.BlockState;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
+import net.fabricmc.fabric.api.item.v1.EnchantmentEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
+import net.fabricmc.fabric.api.util.TriState;
+import net.minecraft.enchantment.Enchantments;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.item.Items;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,14 +19,16 @@ public class MaceSmashGlass implements ModInitializer {
 	public void onInitialize() {
 		LOGGER.info("MaceSmashGlass initialized");
 
+		// Add Mace to Tools item group
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
 			.register((itemGroup) -> itemGroup.addAfter(Items.NETHERITE_HOE, Items.MACE));
-	}
-
-	public static boolean shouldInstantBreak(PlayerEntity player, BlockState state) {
-		ItemStack heldItem = player.getMainHandStack();
-
-		// Check if player is holding a Mace and the block is in glass/glass_pane tags
-		return heldItem.isOf(Items.MACE) && (state.isIn(ConventionalBlockTags.GLASS_BLOCKS) || state.isIn(ConventionalBlockTags.GLASS_PANES));
+		
+		// Allow Silk Touch enchantment on Mace using Fabric API
+		EnchantmentEvents.ALLOW_ENCHANTING.register((enchantment, target, context) -> {
+			if (target.isOf(Items.MACE) && enchantment.matchesKey(Enchantments.SILK_TOUCH)) {
+				return TriState.TRUE;
+			}
+			return TriState.DEFAULT;
+		});
 	}
 }

@@ -3,15 +3,15 @@
 	"id": "mace-smash-glass",
 	"version": "${version}",
 	"name": "Mace Smash Glass",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Instantly break glass with a mace",
 	"authors": [
-		"Me!"
+		"BSHarou"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/mace-smash-glass/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -23,12 +23,12 @@
 		"mace-smash-glass.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.16.9",
-		"minecraft": "~1.21.4",
+		"fabricloader": ">=0.16.14",
+		"minecraft": ">=1.21.6 <=1.21.8",
 		"java": ">=21",
 		"fabric-api": "*"
 	},
 	"suggests": {
-		"another-mod": "*"
+		"modmenu": "*"
 	}
 }

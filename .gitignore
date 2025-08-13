@@ -4,6 +4,7 @@
 build/
 out/
 classes/
+.cache/
 
 # eclipse
 
@@ -38,3 +39,7 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# custom
+third-party/
+third-party
