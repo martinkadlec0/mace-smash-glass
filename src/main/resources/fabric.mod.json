@@ -8,8 +8,9 @@
 		"BSHarou"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://modrinth.com/mod/mace-smash-glass",
+		"sources": "https://github.com/martinkadlec0/mace-smash-glass",
+		"issues": "https://github.com/martinkadlec0/mace-smash-glass/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/mace-smash-glass/icon.png",
