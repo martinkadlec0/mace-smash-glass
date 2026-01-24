@@ -5,11 +5,11 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
-import net.minecraft.block.Block;
-import net.minecraft.component.type.ToolComponent;
-import net.minecraft.item.MaceItem;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.RegistryEntryLookup;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.MaceItem;
+import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.level.block.Block;
 
 
 @Mixin(MaceItem.class)
@@ -20,11 +20,11 @@ public class MaceItemMixin {
 	 * the damage taken from break block from 2 to 1.
 	 */
 	@Overwrite
-	public static ToolComponent createToolComponent() {
-		RegistryEntryLookup<Block> lv = Registries.createEntryLookup(Registries.BLOCK);
-		return new ToolComponent(List.of(
-			ToolComponent.Rule.of(lv.getOrThrow(ConventionalBlockTags.GLASS_BLOCKS), 20.0f),
-			ToolComponent.Rule.of(lv.getOrThrow(ConventionalBlockTags.GLASS_PANES), 20.0f)
+	public static Tool createToolProperties() {
+		HolderGetter<Block> lv = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
+		return new Tool(List.of(
+			Tool.Rule.overrideSpeed(lv.getOrThrow(ConventionalBlockTags.GLASS_BLOCKS), 20.0f),
+			Tool.Rule.overrideSpeed(lv.getOrThrow(ConventionalBlockTags.GLASS_PANES), 20.0f)
 		), 1.0f, 1, true);
 	}
 }

@@ -4,10 +4,9 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.EnchantmentEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.util.TriState;
-import net.minecraft.enchantment.Enchantments;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.item.Items;
-
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,12 +19,12 @@ public class MaceSmashGlass implements ModInitializer {
 		LOGGER.info("MaceSmashGlass initialized");
 
 		// Add Mace to Tools item group
-		ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
 			.register((itemGroup) -> itemGroup.addAfter(Items.NETHERITE_HOE, Items.MACE));
 		
 		// Allow Silk Touch enchantment on Mace using Fabric API
 		EnchantmentEvents.ALLOW_ENCHANTING.register((enchantment, target, context) -> {
-			if (target.isOf(Items.MACE) && enchantment.matchesKey(Enchantments.SILK_TOUCH)) {
+			if (target.is(Items.MACE) && enchantment.is(Enchantments.SILK_TOUCH)) {
 				return TriState.TRUE;
 			}
 			return TriState.DEFAULT;
