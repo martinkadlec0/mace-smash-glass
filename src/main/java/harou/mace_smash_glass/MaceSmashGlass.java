@@ -2,7 +2,7 @@ package harou.mace_smash_glass;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.EnchantmentEvents;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.util.TriState;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Items;
@@ -19,8 +19,8 @@ public class MaceSmashGlass implements ModInitializer {
 		LOGGER.info("MaceSmashGlass initialized");
 
 		// Add Mace to Tools item group
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
-			.register((itemGroup) -> itemGroup.addAfter(Items.NETHERITE_HOE, Items.MACE));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+			.register((itemGroup) -> itemGroup.insertAfter(Items.NETHERITE_HOE, Items.MACE));
 		
 		// Allow Silk Touch enchantment on Mace using Fabric API
 		EnchantmentEvents.ALLOW_ENCHANTING.register((enchantment, target, context) -> {
